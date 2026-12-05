@@ -512,5 +512,86 @@
       }
     },
     "cover_file": "covers/fantlab-49736.webp"
+  },
+  {
+    "id": "fantlab-74823",
+    "title": "Анафем",
+    "author": "Нил Стивенсон",
+    "year": 2008,
+    "language": "ru",
+    "originalLanguage": "en",
+    "translator": "Е. Доброхотова-Майкова",
+    "publisher": "Эксмо: Fanzon",
+    "edition": "2024",
+    "pages": 928,
+    "isbn": "978-5-04-194767-5",
+    "description": "На планете Арб учёные и философы веками хранят знания за стенами монастырей. Когда над планетой нависает угроза, молодой послушник Раз и его товарищи покидают свой монастырь и пытаются понять, с чем столкнулся их мир.",
+    "tags": [
+      "Твёрдая научная фантастика",
+      "Планетарная фантастика",
+      "Философское",
+      "Социальное",
+      "Приключенческое",
+      "Параллельный мир/вселенная",
+      "Далёкое будущее"
+    ],
+    "links": {
+      "fantlab": "https://fantlab.ru/work74823",
+      "goodreads": "https://www.goodreads.com/book/show/2845024.Anathem",
+      "fantlab_edition": "https://fantlab.ru/edition404252"
+    },
+    "ratings": {
+      "goodreads": {
+        "rating": 4.17,
+        "max_rating": 5
+      },
+      "fantlab": {
+        "rating": 8.27,
+        "max_rating": 10
+      }
+    },
+    "cover_file": "covers/fantlab-74823.webp"
+  },
+  {
+    "id": "fantlab-209308",
+    "title": "Квантовый вор",
+    "author": "Ханну Райаниеми",
+    "year": 2010,
+    "language": "ru",
+    "originalLanguage": "en",
+    "translator": "И. Савельева",
+    "publisher": "Эксмо: Fanzon",
+    "edition": "2022",
+    "pages": 368,
+    "isbn": "978-5-04-167112-9",
+    "series": "Квантовый вор",
+    "description": "Мьели освобождает легендарного вора Жана ле Фламбёра из виртуальной тюрьмы в обмен на помощь в ограблении. След ведёт в шагающий город на Марсе, где время служит валютой, а воспоминания можно скрыть даже от самого себя.",
+    "tags": [
+      "Твёрдая научная фантастика",
+      "Киберпанк",
+      "Планетарная фантастика",
+      "Приключенческое",
+      "Авантюрно-плутовское",
+      "Социальное",
+      "Марс, спутники Марса",
+      "Открытый космос",
+      "Очень далёкое будущее"
+    ],
+    "links": {
+      "fantlab": "https://fantlab.ru/work209308",
+      "goodreads": "https://www.goodreads.com/book/show/7562764-the-quantum-thief",
+      "fantlab_edition": "https://fantlab.ru/edition350850"
+    },
+    "ratings": {
+      "goodreads": {
+        "rating": 3.82,
+        "max_rating": 5
+      },
+      "fantlab": {
+        "rating": 7.3,
+        "max_rating": 10
+      }
+    },
+    "cover_file": "covers/fantlab-209308.webp"
   }
 ]
