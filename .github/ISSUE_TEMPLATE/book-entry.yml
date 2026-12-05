@@ -1,0 +1,43 @@
+name: Add or update a book
+description: Suggest a new book or a correction to an existing catalogue entry.
+title: "[Book] "
+body:
+  - type: dropdown
+    id: change
+    attributes:
+      label: What are you proposing?
+      options:
+        - Add a book
+        - Update an existing book
+    validations:
+      required: true
+  - type: input
+    id: book-title
+    attributes:
+      label: Book title
+    validations:
+      required: true
+  - type: input
+    id: authors
+    attributes:
+      label: Author or authors
+    validations:
+      required: true
+  - type: input
+    id: existing-entry
+    attributes:
+      label: Existing entry
+      description: For updates, paste the catalogue page URL or the book ID from books.json.
+  - type: textarea
+    id: details
+    attributes:
+      label: Proposed details
+      description: For a new book, share any known details. For an update, say what should change. You can describe the details or paste a book object from books.json.
+      placeholder: Publication year, language, edition, ISBN, description, tags, or ratings
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources and cover
+      description: Share public links that support the proposed details, and a direct cover image URL if available.
