@@ -636,5 +636,46 @@
       }
     },
     "cover_file": "covers/5c679e55fe21eb49.webp"
+  },
+  {
+    "id": "ae713a1046eb0d44",
+    "title": "Проект «Аве Мария»",
+    "author": "Энди Вейер",
+    "year": 2021,
+    "language": "ru",
+    "originalLanguage": "en",
+    "translator": "О. Акопян",
+    "publisher": "АСТ",
+    "edition": "2021",
+    "pages": 576,
+    "isbn": "978-5-17-136008-5",
+    "description": "Райланд Грейс просыпается на межзвёздном корабле и обнаруживает, что остался единственным выжившим членом экипажа. Пока к нему возвращается память, он понимает, что от его миссии зависит судьба Земли.",
+    "tags": [
+      "Твёрдая научная фантастика",
+      "Роман-катастрофа",
+      "Приключенческое",
+      "Научно-популярное, познавательное",
+      "Производственное",
+      "Земля",
+      "Открытый космос",
+      "XXI век",
+      "Близкое будущее"
+    ],
+    "links": {
+      "fantlab": "https://fantlab.ru/work1303446",
+      "goodreads": "https://www.goodreads.com/book/show/54493401.Project_Hail_Mary",
+      "fantlab_edition": "https://fantlab.ru/edition331284"
+    },
+    "ratings": {
+      "goodreads": {
+        "rating": 4.51,
+        "max_rating": 5
+      },
+      "fantlab": {
+        "rating": 8.23,
+        "max_rating": 10
+      }
+    },
+    "cover_file": "covers/ae713a1046eb0d44.webp"
   }
 ]
