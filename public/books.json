@@ -593,5 +593,48 @@
       }
     },
     "cover_file": "covers/fantlab-209308.webp"
+  },
+  {
+    "id": "5c679e55fe21eb49",
+    "title": "Мы — Легион. Мы — Боб",
+    "author": "Деннис Тейлор",
+    "year": 2016,
+    "language": "ru",
+    "originalLanguage": "en",
+    "translator": "М. Головкин",
+    "publisher": "Эксмо: Fanzon",
+    "edition": "2021",
+    "pages": 384,
+    "isbn": "978-5-04-121232-2",
+    "series": "Вселенная Боба",
+    "description": "Спустя век после гибели Боб Йоханссон приходит в себя в виде цифровой копии. Ему поручают управлять самовоспроизводящимся зондом и искать обитаемые планеты, за которые уже соперничают другие земные державы.",
+    "tags": [
+      "Твёрдая научная фантастика",
+      "Космоопера",
+      "Постапокалиптика",
+      "Роман-катастрофа",
+      "Приключенческое",
+      "Производственное",
+      "Ироническое",
+      "Земля",
+      "Открытый космос",
+      "Близкое будущее"
+    ],
+    "links": {
+      "fantlab": "https://fantlab.ru/work974516",
+      "goodreads": "https://www.goodreads.com/book/show/251337389",
+      "fantlab_edition": "https://fantlab.ru/edition318128"
+    },
+    "ratings": {
+      "goodreads": {
+        "rating": 4.23,
+        "max_rating": 5
+      },
+      "fantlab": {
+        "rating": 7.52,
+        "max_rating": 10
+      }
+    },
+    "cover_file": "covers/5c679e55fe21eb49.webp"
   }
 ]
