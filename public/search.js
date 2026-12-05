@@ -74,11 +74,10 @@ export function filterSuggestions(books) {
       const exact = literalPattern(value, "^", "$");
       items = (values.get(key) ?? [])
         .filter((entry) => pattern.test(normalize(entry)) && !exact.test(normalize(entry)))
-        .slice(0, 8)
         .map((entry) => formatFilter(selector[1], entry));
     } else if (/^[\w-]*$/u.test(prefix) && !active?.[1] && active?.[2] == null) {
       const pattern = literalPattern(prefix, "^");
-      items = filterFields.filter((field) => pattern.test(field)).slice(0, 8).map((field) => `${field}:`);
+      items = filterFields.filter((field) => pattern.test(field)).map((field) => `${field}:`);
     }
 
     return { start, end, items, choosingField: !selector };

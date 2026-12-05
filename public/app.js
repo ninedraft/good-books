@@ -2,6 +2,7 @@ import { filterBooks, filterSuggestions, formatFilter } from "./search.js";
 
 const form = document.querySelector("#search");
 const input = document.querySelector("#query");
+const hasAutoSizing = CSS.supports("field-sizing", "content");
 const clearQuery = document.querySelector(".clear-query");
 const options = document.querySelector("#filter-options");
 const view = document.querySelector("#view");
@@ -202,8 +203,16 @@ function render() {
   }
 }
 
-function updateQuery() {
+function syncQueryField() {
   clearQuery.hidden = !input.value;
+  if (hasAutoSizing) return;
+  input.style.height = "";
+  const borderHeight = input.offsetHeight - input.clientHeight;
+  input.style.height = `${input.scrollHeight + borderHeight}px`;
+}
+
+function updateQuery() {
+  syncQueryField();
   const method = new URLSearchParams(location.search).has("book") ? "pushState" : "replaceState";
   history[method](null, "", catalogueURL(input.value));
   if (books) render();
@@ -211,7 +220,7 @@ function updateQuery() {
 
 function restoreQuery() {
   input.value = new URLSearchParams(location.search).get("q") ?? "";
-  clearQuery.hidden = !input.value;
+  syncQueryField();
   closeOptions();
   if (books) render();
 }
@@ -219,7 +228,6 @@ function restoreQuery() {
 function closeOptions() {
   activeOption = -1;
   options.hidden = true;
-  input.setAttribute("aria-expanded", "false");
   input.removeAttribute("aria-activedescendant");
 }
 
@@ -248,14 +256,19 @@ function showOptions() {
   }));
   options.hidden = false;
   options.scrollTop = 0;
-  input.setAttribute("aria-expanded", "true");
 }
 
 input.addEventListener("keydown", (event) => {
-  if (event.isComposing || event.shiftKey || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (event.isComposing || event.shiftKey || event.ctrlKey || event.metaKey) return;
+  if (event.altKey) {
+    if (event.key === "ArrowDown" && options.hidden) {
+      showOptions();
+      if (!options.hidden) event.preventDefault();
+    }
+    return;
+  }
 
   if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-    if (options.hidden) showOptions();
     if (options.hidden) return;
     event.preventDefault();
     options.children[activeOption]?.setAttribute("aria-selected", "false");
@@ -267,9 +280,10 @@ input.addEventListener("keydown", (event) => {
     option.setAttribute("aria-selected", "true");
     input.setAttribute("aria-activedescendant", option.id);
     option.scrollIntoView({ block: "nearest" });
-  } else if (event.key === "Enter" && activeOption >= 0) {
+  } else if (event.key === "Enter") {
     event.preventDefault();
-    acceptOption(completion.items[activeOption]);
+    if (activeOption >= 0) acceptOption(completion.items[activeOption]);
+    else form.requestSubmit();
   } else if (event.key === "Escape" && !options.hidden) {
     event.preventDefault();
     closeOptions();
@@ -279,6 +293,7 @@ input.addEventListener("keydown", (event) => {
 input.addEventListener("keyup", (event) => {
   if (!event.isComposing && ["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) showOptions();
 });
+input.addEventListener("focus", showOptions);
 input.addEventListener("click", showOptions);
 input.addEventListener("blur", closeOptions);
 options.addEventListener("pointerdown", (event) => {
@@ -299,15 +314,16 @@ form.addEventListener("submit", (event) => {
 });
 function updateInput() {
   updateQuery();
-  if (input.value) showOptions();
-  else closeOptions();
+  showOptions();
 }
 input.addEventListener("input", (event) => {
-  if (!event.isComposing) updateInput();
+  if (event.isComposing) syncQueryField();
+  else updateInput();
 });
 input.addEventListener("compositionstart", closeOptions);
 input.addEventListener("compositionend", updateInput);
 window.addEventListener("popstate", restoreQuery);
+if (!hasAutoSizing) window.addEventListener("resize", syncQueryField);
 
 try {
   status.textContent = "Loading books…";
@@ -316,6 +332,7 @@ try {
   books = await response.json();
   suggest = filterSuggestions(books);
   render();
+  if (document.activeElement === input) showOptions();
 } catch (error) {
   console.error(error);
   books = undefined;

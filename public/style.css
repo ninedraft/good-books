@@ -46,7 +46,7 @@ a:hover, summary:hover {
   outline-offset: 3px;
 }
 
-code, input, button, .data-link, .search-notes, #status, .card-meta, footer {
+code, textarea, button, .data-link, .search-notes, #status, .card-meta, footer {
   font: .875rem/1.35 var(--mono);
 }
 
@@ -81,24 +81,29 @@ code, input, button, .data-link, .search-notes, #status, .card-meta, footer {
 }
 
 .search-controls {
-  display: flex;
+  --search-row-height: 2.25rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: start;
   gap: .3rem;
 }
 
 .query-field {
   position: relative;
-  flex: 1;
-  min-width: 0;
 }
 
-input, button {
-  min-height: 2.25rem;
+textarea, button {
+  min-height: var(--search-row-height);
   border: 1px solid var(--rule);
   border-radius: 0;
 }
 
-input {
+textarea {
+  display: block;
   width: 100%;
+  field-sizing: content;
+  resize: none;
+  overflow: hidden;
   padding: .25rem 2.45rem .25rem .45rem;
   font-size: 1rem;
   background: var(--paper);
@@ -119,8 +124,9 @@ button:hover {
 
 .clear-query {
   position: absolute;
-  inset: 1px 1px 1px auto;
+  inset: 1px 1px auto auto;
   width: 2.35rem;
+  height: calc(var(--search-row-height) - 2px);
   min-height: 0;
   padding: 0;
   border: 0;
@@ -420,7 +426,11 @@ footer {
 }
 
 @media (pointer: coarse) {
-  .search-controls > button, .query-field input, #filter-options li {
+  .search-controls {
+    --search-row-height: 2.5rem;
+  }
+
+  #filter-options li {
     min-height: 2.5rem;
   }
 }

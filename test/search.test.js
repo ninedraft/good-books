@@ -30,6 +30,10 @@ test("treats punctuation in quoted filters literally", () => {
 
 test("suggests field names and matching catalogue values", () => {
   const suggest = filterSuggestions(books);
+  assert.ok(suggest("", 0).items.includes("publisher:"));
+  assert.ok(suggest("", 0).items.includes("description:"));
+  assert.ok(suggest("tag:", 4).items.includes('tag:"science fiction"'));
+  assert.ok(suggest("tag:", 4).items.includes('tag:"time travel"'));
   assert.deepEqual(suggest("AU", 2).items, ["author:"]);
   assert.deepEqual(suggest("year:18", 7).items, ["year:1813", "year:1818", "year:1872", "year:1895"]);
   assert.deepEqual(suggest("author:wells", 12).items, ['author:"H. G. Wells"']);

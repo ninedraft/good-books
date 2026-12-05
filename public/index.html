@@ -18,7 +18,7 @@
     <form id="search" role="search" aria-label="Book catalogue">
       <div class="search-controls">
         <div class="query-field">
-          <input id="query" name="q" type="text" aria-label="Search the catalogue" placeholder="Title, author, or field:value" autocomplete="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="filter-options">
+          <textarea id="query" name="q" rows="1" aria-label="Search the catalogue" placeholder="Title or author" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-autocomplete="list" aria-haspopup="listbox" aria-controls="filter-options"></textarea>
           <button class="clear-query" type="button" aria-label="Clear search" hidden>×</button>
           <ul id="filter-options" role="listbox" aria-label="Filter suggestions" hidden></ul>
         </div>
@@ -29,7 +29,7 @@
         <details>
           <summary>Search syntax</summary>
           <p>Combine words and filters to narrow results. Use double quotes around a phrase or a value with spaces. Tags, years, and page counts match exactly.</p>
-          <p>Use the arrow keys to browse suggestions and Enter to choose one.</p>
+          <p>Use the arrow keys to browse suggestions and Alt+↓ to reopen them. Enter accepts the highlighted suggestion or searches. Shift+Enter adds a line break.</p>
           <p>Fields include <code>title</code>, <code>subtitle</code>, <code>author</code>, <code>translator</code>, <code>year</code>, <code>language</code>, <code>originalLanguage</code>, <code>publisher</code>, <code>edition</code>, <code>pages</code>, <code>isbn</code>, <code>series</code>, <code>description</code>, and <code>tag</code>.</p>
         </details>
       </div>
