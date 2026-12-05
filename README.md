@@ -28,11 +28,11 @@ Use the optional `ratings` object to enter scores manually. Keys are source labe
 }
 ```
 
-Search terms look through the title and author. Combine terms with filters such as `wells tag:"science fiction"` or `author:"Mary Shelley" year:1818`. Tags, years, ISBNs, and page counts match exactly. Search ignores letter case and normalizes Unicode.
+Search terms look through the title and author. Combine terms with filters such as `tag:Космоопера year:1989` or `tag:"Открытый космос"`. Tags, years, ISBNs, and page counts match exactly. Search ignores letter case and normalizes Unicode.
 
 Type a field name or a filter such as `tag:sci` to see completions from the catalogue. Choose one by clicking it or pressing an arrow key and Enter.
 
-Sample covers come from the linked Project Gutenberg editions and the [Wikimedia Commons scan of the 1873 Verne cover](https://commons.wikimedia.org/wiki/File:Verne_Tour_du_Monde.jpg).
+The local WebP covers come from the FantLab edition linked on each book.
 
 ## Cloudflare
 

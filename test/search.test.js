@@ -1,9 +1,14 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { filterBooks, filterSuggestions } from "../public/search.js";
 
-const books = JSON.parse(await readFile(new URL("../public/books.json", import.meta.url), "utf8"));
+const books = [
+  { title: "The Time Machine", author: "H. G. Wells", year: 1895, tags: ["science fiction", "time travel"] },
+  { title: "Frankenstein", author: "Mary Shelley", year: 1818, tags: ["science fiction"] },
+  { title: "Pride and Prejudice", author: "Jane Austen", year: 1813, tags: ["romance"] },
+  { title: "The Metamorphosis", author: "Franz Kafka", year: 1915, originalLanguage: "German" },
+  { title: "Le Tour du monde en quatre-vingts jours", author: "Jules Verne", year: 1872 },
+];
 const titles = (query) => filterBooks(books, query).map((book) => book.title);
 
 test("searches title and author across words, case, and Unicode forms", () => {
