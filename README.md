@@ -39,3 +39,5 @@ The local WebP covers come from the FantLab edition linked on each book.
 ## Cloudflare
 
 Wrangler serves `public/` at [goodbooks.lightjammer.xyz](https://goodbooks.lightjammer.xyz). Verify the configuration with `mise exec -- pnpm run deploy --dry-run`. Publish with `mise exec -- pnpm run deploy`.
+
+Wrangler generates the social preview HTML for every book from `public/books.json` before deployment. The Worker serves those static previews for `/books/<id>` share URLs and existing `?book=` links. Deploy after editing the catalogue to refresh the previews.

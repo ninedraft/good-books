@@ -1,3 +1,4 @@
+import { bookID, bookPath } from "./book-url.js";
 import { filterBooks, filterSuggestions, formatFilter } from "./search.js";
 
 const form = document.querySelector("#search");
@@ -35,10 +36,9 @@ function link(text, href) {
 }
 
 function catalogueURL(query, id) {
-  const params = new URLSearchParams();
-  if (query.trim()) params.set("q", query);
-  if (id) params.set("book", id);
-  return params.size ? `?${params}` : "./";
+  const url = new URL(id ? bookPath(id) : "/", location.origin);
+  if (query.trim()) url.searchParams.set("q", query);
+  return url.pathname + url.search;
 }
 
 function filterURL(field, value) {
@@ -210,7 +210,7 @@ let activeOption = -1;
 function render() {
   const params = new URLSearchParams(location.search);
   const query = params.get("q") ?? "";
-  const id = params.get("book");
+  const id = bookID(new URL(location.href));
   const selected = id && books.find((book) => book.id === id);
   const results = filterBooks(books, query);
   const count = `${results.length} ${results.length === 1 ? "book" : "books"}`;
@@ -246,7 +246,7 @@ function syncQueryField() {
 
 function updateQuery() {
   syncQueryField();
-  const method = new URLSearchParams(location.search).has("book") ? "pushState" : "replaceState";
+  const method = bookID(new URL(location.href)) ? "pushState" : "replaceState";
   history[method](null, "", catalogueURL(input.value));
   if (books) render();
 }

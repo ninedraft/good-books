@@ -5,3 +5,4 @@
 /.env.*
 /.dev.vars
 /.dev.vars.*
+/public/_book-previews/
