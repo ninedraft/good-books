@@ -127,6 +127,7 @@ function relatedLinks(book) {
   ]) {
     if (!links.length) continue;
     const list = linkList(links, "resources");
+    list.setAttribute("role", "list");
     list.setAttribute("aria-label", label);
     related.append(list);
   }
@@ -156,8 +157,6 @@ function bookRatings(ratings) {
 
 function bookDetails(book) {
   const article = node("article", null, "book");
-  const side = node("div", null, "book-side");
-  side.append(cover(book, true), relatedLinks(book));
 
   const information = node("div", null, "book-info");
   const title = node("h3", book.title, "book-title");
@@ -180,7 +179,7 @@ function bookDetails(book) {
     information.append(node("h4", "Description"), node("p", book.description, "description"));
   }
 
-  article.append(information, side);
+  article.append(information, cover(book, true), relatedLinks(book));
   return article;
 }
 
