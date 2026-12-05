@@ -133,6 +133,27 @@ function relatedLinks(book) {
   return related;
 }
 
+function bookRatings(ratings) {
+  const values = node("dl");
+  const sources = Object.entries(ratings ?? {}).sort(([a], [b]) => a.localeCompare(b));
+  for (const [source, entry] of sources) {
+    const { rating, max_rating: maxRating } = entry ?? {};
+    if (!Number.isFinite(rating) || !Number.isFinite(maxRating) ||
+        maxRating <= 0 || rating < 0 || rating > maxRating) continue;
+
+    const value = node("dd");
+    const star = node("span", "⭐");
+    star.setAttribute("aria-hidden", "true");
+    value.append(star, ` ${rating}/${maxRating}`);
+    values.append(node("dt", source), value);
+  }
+
+  if (!values.childElementCount) return null;
+  const section = node("section", null, "ratings");
+  section.append(node("h4", "Ratings"), values);
+  return section;
+}
+
 function bookDetails(book) {
   const article = node("article", null, "book");
   const side = node("div", null, "book-side");
@@ -153,6 +174,8 @@ function bookDetails(book) {
     }
   }
   if (attributes.children.length) information.append(attributes);
+  const ratings = bookRatings(book.ratings);
+  if (ratings) information.append(ratings);
   if (book.description) {
     information.append(node("h4", "Description"), node("p", book.description, "description"));
   }

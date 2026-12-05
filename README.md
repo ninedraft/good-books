@@ -17,6 +17,17 @@ Add entries to `public/books.json`. Each needs a unique, stable `id`, a `title`,
 
 Use the optional `links` object to map labels such as Goodreads or FantLab to external URLs. The detail view groups tags, authors, and external links in that order and sorts each group alphabetically by label.
 
+Use the optional `ratings` object to enter scores manually. Keys are source labels and can be any name. Each source must provide an object with numeric `rating` and `max_rating` fields.
+
+```json
+{
+  "ratings": {
+    "goodreads": { "rating": 4.2, "max_rating": 5 },
+    "Example review site": { "rating": 8.6, "max_rating": 10 }
+  }
+}
+```
+
 Search terms look through the title and author. Combine terms with filters such as `wells tag:"science fiction"` or `author:"Mary Shelley" year:1818`. Tags, years, ISBNs, and page counts match exactly. Search ignores letter case and normalizes Unicode.
 
 Type a field name or a filter such as `tag:sci` to see completions from the catalogue. Choose one by clicking it or pressing an arrow key and Enter.

@@ -383,6 +383,18 @@ button:hover {
   font: .8125rem/1.4 var(--mono);
 }
 
+.ratings {
+  margin-block: .45rem;
+}
+
+.ratings dl {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) max-content;
+  gap: .12rem .65rem;
+  margin-top: .2rem;
+  overflow-wrap: anywhere;
+}
+
 .description {
   max-width: 66ch;
   margin-top: .2rem;
