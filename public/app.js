@@ -75,14 +75,19 @@ function cover(book, detailed = false) {
   return frame;
 }
 
-function tagsFor(book) {
-  const tags = node("ul", null, "tag-list");
-  for (const tag of [...(book.tags ?? [])].sort((a, b) => a.localeCompare(b))) {
+function linkList(links, className) {
+  const list = node("ul", null, className);
+  links.sort((a, b) => a.textContent.localeCompare(b.textContent));
+  for (const anchor of links) {
     const item = node("li");
-    item.append(link(tag, filterURL("tag", tag)));
-    tags.append(item);
+    item.append(anchor);
+    list.append(item);
   }
-  return tags;
+  return list;
+}
+
+function tagLinks(book) {
+  return (book.tags ?? []).map((tag) => link(tag, filterURL("tag", tag)));
 }
 
 function card(book, query) {
@@ -98,34 +103,33 @@ function card(book, query) {
   text.append(title, node("p", [book.author].flat().join(", "), "card-author"));
   const meta = [book.year, book.language].filter(Boolean).join(" · ");
   if (meta) text.append(node("p", meta, "card-meta"));
-  if (book.tags?.length) text.append(tagsFor(book));
+  if (book.tags?.length) text.append(linkList(tagLinks(book), "tag-list"));
   item.append(thumbnail, text);
   return item;
 }
 
 function relatedLinks(book) {
   const related = node("section", null, "related");
-  const resources = node("ul", null, "resources");
-  const links = [book.author].flat().map((author) =>
+  const authors = [book.author].flat().map((author) =>
     link(`All books by ${author}`, filterURL("author", author))
   );
-
+  const external = [];
   for (const [label, value] of Object.entries(book.links ?? {})) {
     const url = webURL(value);
-    if (url) links.push(link(label, url));
-  }
-
-  for (const tag of book.tags ?? []) links.push(link(tag, filterURL("tag", tag)));
-  links.sort((a, b) => a.textContent.localeCompare(b.textContent));
-
-  for (const anchor of links) {
-    const item = node("li");
-    item.append(anchor);
-    resources.append(item);
+    if (url) external.push(link(label, url));
   }
 
   related.append(node("h4", "Links"));
-  related.append(resources);
+  for (const [label, links] of [
+    ["Tags", tagLinks(book)],
+    ["Authors", authors],
+    ["External links", external],
+  ]) {
+    if (!links.length) continue;
+    const list = linkList(links, "resources");
+    list.setAttribute("aria-label", label);
+    related.append(list);
+  }
   return related;
 }
 

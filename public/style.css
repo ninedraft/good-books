@@ -347,6 +347,12 @@ button:hover {
   margin-top: .2rem;
 }
 
+.resources + .resources {
+  margin-top: .35rem;
+  padding-top: .35rem;
+  border-top: 1px solid var(--light-rule);
+}
+
 .resources li + li {
   margin-top: .1rem;
 }
