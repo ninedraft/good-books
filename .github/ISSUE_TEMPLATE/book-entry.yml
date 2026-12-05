@@ -28,16 +28,85 @@ body:
     attributes:
       label: Existing entry
       description: For updates, paste the catalogue page URL or the book ID from books.json.
+  - type: markdown
+    attributes:
+      value: Fill in the fields you want to add or change. For a correction, leave the other fields blank.
+  - type: input
+    id: subtitle
+    attributes:
+      label: Subtitle
+  - type: input
+    id: year
+    attributes:
+      label: First publication year
+      placeholder: "1994"
+  - type: input
+    id: language
+    attributes:
+      label: Edition language
+  - type: input
+    id: original-language
+    attributes:
+      label: Original language
+  - type: input
+    id: translator
+    attributes:
+      label: Translator
+  - type: input
+    id: publisher
+    attributes:
+      label: Publisher
+  - type: input
+    id: edition
+    attributes:
+      label: Edition
+      placeholder: Revised edition, 2019
+  - type: input
+    id: pages
+    attributes:
+      label: Page count
+  - type: input
+    id: isbn
+    attributes:
+      label: ISBN
+  - type: input
+    id: series
+    attributes:
+      label: Series
+  - type: textarea
+    id: description
+    attributes:
+      label: Book description
+      description: Share a short synopsis in your own words.
+  - type: input
+    id: tags
+    attributes:
+      label: Tags
+      description: Separate tags with commas.
+      placeholder: science fiction, virtual reality
+  - type: input
+    id: cover-url
+    attributes:
+      label: Cover image URL
+      description: Paste a direct HTTPS link to the cover for this edition.
+  - type: textarea
+    id: links
+    attributes:
+      label: Book links
+      description: Enter one label and URL per line. Any label is welcome.
+      placeholder: |
+        FantLab: https://fantlab.ru/work49736
+        Goodreads: https://www.goodreads.com/book/show/2425529
+  - type: textarea
+    id: ratings
+    attributes:
+      label: Ratings
+      description: Enter one source and score per line. Include the maximum score for each source.
+      placeholder: |
+        Goodreads: 4.2/5
+        FantLab: 8.6/10
   - type: textarea
     id: details
     attributes:
-      label: Proposed details
-      description: For a new book, share any known details. For an update, say what should change. You can describe the details or paste a book object from books.json.
-      placeholder: Publication year, language, edition, ISBN, description, tags, or ratings
-    validations:
-      required: true
-  - type: textarea
-    id: sources
-    attributes:
-      label: Sources and cover
-      description: Share public links that support the proposed details, and a direct cover image URL if available.
+      label: Notes and sources
+      description: Add links that support your changes, explain anything that should be removed, or paste a book object from books.json.
