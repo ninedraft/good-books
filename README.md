@@ -6,7 +6,6 @@ A static book catalogue built with HTML, CSS, and vanilla JavaScript. The grid a
 
 ```sh
 mise install
-mise exec -- pnpm install --frozen-lockfile
 mise exec -- pnpm dev
 ```
 
@@ -14,7 +13,9 @@ Open <http://127.0.0.1:8787>. Run the search checks with `mise exec -- pnpm test
 
 ## Edit the catalogue
 
-Add entries to `public/books.json`. Each needs a unique, stable `id`, a `title`, and an `author`. Use a list for multiple authors. Supported metadata includes `subtitle`, `year` (first publication), `language`, `originalLanguage`, `translator`, `publisher`, `edition`, `pages`, `isbn`, `series`, `description`, and `tags`. A `cover` can point to a local image in `public/covers/`. Use the optional `links` object to map labels such as Goodreads or FantLab to external URLs.
+Add entries to `public/books.json`. Each needs a unique, stable `id`, a `title`, and an `author`. Use a list for multiple authors. Supported metadata includes `subtitle`, `year` (first publication), `language`, `originalLanguage`, `translator`, `publisher`, `edition`, `pages`, `isbn`, `series`, `description`, and `tags`. Set `cover_file` to a same-origin path such as `covers/the-time-machine.jpg` for an image in `public/covers/`, or set `cover_url` to an absolute HTTP(S) image URL. A valid local path takes precedence if you provide both. If the selected image fails to load, its title appears in place of the cover. Existing `cover` entries still work.
+
+Use the optional `links` object to map labels such as Goodreads or FantLab to external URLs. The detail view sorts author, tag, and external links together by their displayed labels.
 
 Search terms look through the title and author. Combine terms with filters such as `wells tag:"science fiction"` or `author:"Mary Shelley" year:1818`. Tags, years, ISBNs, and page counts match exactly. Search ignores letter case and normalizes Unicode.
 
@@ -24,4 +25,4 @@ Sample covers come from the linked Project Gutenberg editions and the [Wikimedia
 
 ## Cloudflare
 
-Wrangler serves `public/` as [Cloudflare Workers static assets](https://developers.cloudflare.com/workers/static-assets/get-started/). Verify the configuration with `mise exec -- pnpm run deploy --dry-run`. Once ready to publish, run `mise exec -- pnpm run deploy --domain books.example.com` with your own hostname in Cloudflare. See [Cloudflare’s custom domain requirements](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/).
+Wrangler serves `public/` at [goodbooks.lightjammer.xyz](https://goodbooks.lightjammer.xyz). Verify the configuration with `mise exec -- pnpm run deploy --dry-run`. Publish with `mise exec -- pnpm run deploy`.

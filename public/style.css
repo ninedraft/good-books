@@ -343,7 +343,7 @@ button:hover {
   border: 1px solid var(--light-rule);
 }
 
-.related .tag-list, .resources {
+.resources {
   margin-top: .2rem;
 }
 

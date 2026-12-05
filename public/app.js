@@ -55,7 +55,10 @@ function cover(book, detailed = false) {
   const frame = node("figure", null, "cover");
   frame.append(node("span", book.title));
 
-  const source = webURL(book.cover, document.baseURI);
+  const local = URL.parse(webURL(book.cover_file, document.baseURI) ?? "");
+  const source = local?.origin === location.origin
+    ? local.href
+    : webURL(book.cover_url) ?? webURL(book.cover, document.baseURI);
   if (source) {
     const image = node("img");
     image.alt = detailed ? `Cover of ${book.title}` : "";
@@ -63,6 +66,7 @@ function cover(book, detailed = false) {
     image.decoding = "async";
     image.addEventListener("load", () => { frame.firstChild.hidden = true; });
     image.addEventListener("error", () => image.remove());
+    image.referrerPolicy = "no-referrer";
     image.src = source;
     frame.append(image);
   }
@@ -73,7 +77,7 @@ function cover(book, detailed = false) {
 
 function tagsFor(book) {
   const tags = node("ul", null, "tag-list");
-  for (const tag of book.tags ?? []) {
+  for (const tag of [...(book.tags ?? [])].sort((a, b) => a.localeCompare(b))) {
     const item = node("li");
     item.append(link(tag, filterURL("tag", tag)));
     tags.append(item);
@@ -111,6 +115,9 @@ function relatedLinks(book) {
     if (url) links.push(link(label, url));
   }
 
+  for (const tag of book.tags ?? []) links.push(link(tag, filterURL("tag", tag)));
+  links.sort((a, b) => a.textContent.localeCompare(b.textContent));
+
   for (const anchor of links) {
     const item = node("li");
     item.append(anchor);
@@ -118,7 +125,6 @@ function relatedLinks(book) {
   }
 
   related.append(node("h4", "Links"));
-  if (book.tags?.length) related.append(tagsFor(book));
   related.append(resources);
   return related;
 }
