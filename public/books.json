@@ -677,5 +677,37 @@
       }
     },
     "cover_file": "covers/ae713a1046eb0d44.webp"
+  },
+  {
+    "id": "03c36fcafeefa5de",
+    "title": "А что, если?..",
+    "author": "Рэндалл Манро",
+    "subtitle": "Научные ответы на абсурдные гипотетические вопросы",
+    "year": 2014,
+    "language": "ru",
+    "originalLanguage": "en",
+    "translator": "К. Ромашко",
+    "publisher": "АСТ",
+    "edition": "2023",
+    "pages": 416,
+    "isbn": "978-5-17-156082-9",
+    "description": "Создатель веб-комикса xkcd отвечает на необычные вопросы читателей с помощью научных расчётов и рисунков. Он разбирает, что случится, если все люди на Земле одновременно подпрыгнут, и можно ли построить мост через Атлантику из деталей LEGO.",
+    "tags": [
+      "Нон-фикшн",
+      "Научно-популярное, познавательное",
+      "Физика",
+      "Юмор"
+    ],
+    "links": {
+      "goodreads": "https://www.goodreads.com/book/show/21413662-what-if",
+      "publisher": "https://ast.ru/book/a-chto-esli--872607/"
+    },
+    "ratings": {
+      "goodreads": {
+        "rating": 4.13,
+        "max_rating": 5
+      }
+    },
+    "cover_file": "covers/03c36fcafeefa5de.webp"
   }
 ]

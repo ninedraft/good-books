@@ -34,7 +34,7 @@ Search terms look through the title and author. Combine terms with filters such 
 
 Type a field name or a filter such as `tag:sci` to see completions from the catalogue. Choose one by clicking it or pressing an arrow key and Enter.
 
-The local WebP covers come from the FantLab edition linked on each book.
+Each book with a local WebP cover links to its source edition.
 
 ## Cloudflare
 
