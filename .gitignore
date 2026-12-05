@@ -1,2 +1,7 @@
 /node_modules/
 /.wrangler/
+/good-books.zip
+/.env
+/.env.*
+/.dev.vars
+/.dev.vars.*
