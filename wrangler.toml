@@ -1,5 +1,10 @@
 name = "good-books"
 compatibility_date = "2026-12-05"
+workers_dev = false
+
+[[routes]]
+pattern = "goodbooks.lightjammer.xyz"
+custom_domain = true
 
 [assets]
 directory = "./public"
