@@ -1,0 +1,93 @@
+[
+  {
+    "id": "the-time-machine",
+    "title": "The Time Machine",
+    "subtitle": "An Invention",
+    "author": "H. G. Wells",
+    "year": 1895,
+    "language": "English",
+    "publisher": "William Heinemann",
+    "description": "A Victorian inventor travels to the year 802,701. On the surface he meets the gentle Eloi, while below ground he finds the Morlocks tending the machinery of their world. When his machine vanishes, he has to work out who took it and what sustains this apparent paradise.",
+    "tags": ["science fiction", "time travel", "novella"],
+    "cover": "covers/the-time-machine.jpg",
+    "links": {
+      "Project Gutenberg": "https://www.gutenberg.org/ebooks/35"
+    }
+  },
+  {
+    "id": "frankenstein",
+    "title": "Frankenstein",
+    "subtitle": "Or, The Modern Prometheus",
+    "author": "Mary Shelley",
+    "year": 1818,
+    "language": "English",
+    "publisher": "Lackington, Hughes, Harding, Mavor & Jones",
+    "description": "Victor Frankenstein brings a creature to life and flees from what he has made. Left to find its own place in the world, the creature learns to speak, longs for company, and eventually demands that Victor answer for abandoning it.",
+    "tags": ["gothic", "science fiction", "horror"],
+    "cover": "covers/frankenstein.jpg",
+    "links": {
+      "Project Gutenberg": "https://www.gutenberg.org/ebooks/84"
+    }
+  },
+  {
+    "id": "pride-and-prejudice",
+    "title": "Pride and Prejudice",
+    "author": "Jane Austen",
+    "year": 1813,
+    "language": "English",
+    "publisher": "T. Egerton",
+    "description": "Elizabeth Bennet meets the wealthy and reserved Mr. Darcy at a country assembly. Family expectations, bruised pride, and unreliable first impressions complicate their encounters as each comes to see the other more clearly.",
+    "tags": ["romance", "satire", "fiction"],
+    "cover": "covers/pride-and-prejudice.jpg",
+    "links": {
+      "Project Gutenberg": "https://www.gutenberg.org/ebooks/1342"
+    }
+  },
+  {
+    "id": "the-metamorphosis",
+    "title": "The Metamorphosis",
+    "author": "Franz Kafka",
+    "translator": "David Wyllie",
+    "year": 1915,
+    "language": "English",
+    "originalLanguage": "German",
+    "description": "Gregor Samsa wakes up in an unfamiliar body and finds he can no longer go to work. As the household adapts to the loss of its breadwinner, the family’s patience wears thin and Gregor’s room becomes his whole world.",
+    "tags": ["absurdism", "fiction", "novella"],
+    "cover": "covers/the-metamorphosis.jpg",
+    "links": {
+      "Project Gutenberg": "https://www.gutenberg.org/ebooks/5200"
+    }
+  },
+  {
+    "id": "the-souls-of-black-folk",
+    "title": "The Souls of Black Folk",
+    "author": "W. E. B. Du Bois",
+    "year": 1903,
+    "language": "English",
+    "publisher": "A. C. McClurg & Co.",
+    "description": "Du Bois brings together history, personal recollection, and social criticism to describe Black American life after emancipation. His essays consider education, political rights, labor, and what it means to see oneself through the eyes of a society divided by race.",
+    "tags": ["essays", "history", "sociology"],
+    "cover": "covers/the-souls-of-black-folk.jpg",
+    "links": {
+      "Project Gutenberg": "https://www.gutenberg.org/ebooks/408"
+    }
+  },
+  {
+    "id": "le-tour-du-monde",
+    "title": "Le Tour du monde en quatre-vingts jours",
+    "author": "Jules Verne",
+    "year": 1872,
+    "language": "French",
+    "publisher": "Pierre-Jules Hetzel",
+    "edition": "Illustrated French edition, 1873",
+    "pages": 217,
+    "series": "Voyages extraordinaires",
+    "description": "Phileas Fogg wagers that he can travel around the world in eighty days. With his valet Passepartout he races to make connections across continents, while a detective follows them and a rescue in India puts the timetable in jeopardy.",
+    "tags": ["adventure", "travel", "fiction"],
+    "cover": "covers/le-tour-du-monde.jpg",
+    "links": {
+      "Project Gutenberg": "https://www.gutenberg.org/ebooks/800",
+      "Bibliothèque nationale de France": "https://catalogue.bnf.fr/ark:/12148/cb315626044"
+    }
+  }
+]

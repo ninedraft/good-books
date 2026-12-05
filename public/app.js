@@ -1,0 +1,323 @@
+import { filterBooks, filterSuggestions, formatFilter } from "./search.js";
+
+const form = document.querySelector("#search");
+const input = document.querySelector("#query");
+const clearQuery = document.querySelector(".clear-query");
+const options = document.querySelector("#filter-options");
+const view = document.querySelector("#view");
+const status = document.querySelector("#status");
+const heading = document.querySelector("#view-heading");
+const notice = document.querySelector("#notice");
+const fields = {
+  year: "First published",
+  language: "Language",
+  originalLanguage: "Original language",
+  translator: "Translator",
+  publisher: "Publisher",
+  edition: "Edition",
+  pages: "Pages",
+  isbn: "ISBN",
+  series: "Series",
+};
+
+function node(tag, text, className) {
+  const element = document.createElement(tag);
+  if (text != null) element.textContent = text;
+  if (className) element.className = className;
+  return element;
+}
+
+function link(text, href) {
+  const anchor = node("a", text);
+  anchor.href = href;
+  return anchor;
+}
+
+function catalogueURL(query, id) {
+  const params = new URLSearchParams();
+  if (query.trim()) params.set("q", query);
+  if (id) params.set("book", id);
+  return params.size ? `?${params}` : "./";
+}
+
+function filterURL(field, value) {
+  return catalogueURL(formatFilter(field, value));
+}
+
+function webURL(value, base) {
+  if (typeof value !== "string" || !value.trim()) return null;
+  const url = URL.parse(value, base);
+  return ["http:", "https:"].includes(url?.protocol) ? url.href : null;
+}
+
+function cover(book, detailed = false) {
+  const frame = node("figure", null, "cover");
+  frame.append(node("span", book.title));
+
+  const source = webURL(book.cover, document.baseURI);
+  if (source) {
+    const image = node("img");
+    image.alt = detailed ? `Cover of ${book.title}` : "";
+    image.loading = detailed ? "eager" : "lazy";
+    image.decoding = "async";
+    image.addEventListener("load", () => { frame.firstChild.hidden = true; });
+    image.addEventListener("error", () => image.remove());
+    image.src = source;
+    frame.append(image);
+  }
+
+  if (!detailed) frame.setAttribute("aria-hidden", "true");
+  return frame;
+}
+
+function tagsFor(book) {
+  const tags = node("ul", null, "tag-list");
+  for (const tag of book.tags ?? []) {
+    const item = node("li");
+    item.append(link(tag, filterURL("tag", tag)));
+    tags.append(item);
+  }
+  return tags;
+}
+
+function card(book, query) {
+  const item = node("li", null, "card");
+  const title = node("h3");
+  const url = catalogueURL(query, book.id);
+  title.append(link(book.title, url));
+  const thumbnail = link("", url);
+  thumbnail.tabIndex = -1;
+  thumbnail.setAttribute("aria-hidden", "true");
+  thumbnail.append(cover(book));
+  const text = node("div");
+  text.append(title, node("p", [book.author].flat().join(", "), "card-author"));
+  const meta = [book.year, book.language].filter(Boolean).join(" · ");
+  if (meta) text.append(node("p", meta, "card-meta"));
+  if (book.tags?.length) text.append(tagsFor(book));
+  item.append(thumbnail, text);
+  return item;
+}
+
+function relatedLinks(book) {
+  const related = node("section", null, "related");
+  const resources = node("ul", null, "resources");
+  const links = [book.author].flat().map((author) =>
+    link(`All books by ${author}`, filterURL("author", author))
+  );
+
+  for (const [label, value] of Object.entries(book.links ?? {})) {
+    const url = webURL(value);
+    if (url) links.push(link(label, url));
+  }
+
+  for (const anchor of links) {
+    const item = node("li");
+    item.append(anchor);
+    resources.append(item);
+  }
+
+  related.append(node("h4", "Links"));
+  if (book.tags?.length) related.append(tagsFor(book));
+  related.append(resources);
+  return related;
+}
+
+function bookDetails(book) {
+  const article = node("article", null, "book");
+  const side = node("div", null, "book-side");
+  side.append(cover(book, true), relatedLinks(book));
+
+  const information = node("div", null, "book-info");
+  const title = node("h3", book.title, "book-title");
+  title.id = "book-title";
+  article.setAttribute("aria-labelledby", title.id);
+  information.append(title);
+  if (book.subtitle) information.append(node("p", book.subtitle, "subtitle"));
+  information.append(node("p", [book.author].flat().join(", "), "book-author"));
+
+  const attributes = node("dl", null, "attributes");
+  for (const [key, label] of Object.entries(fields)) {
+    if (book[key] != null && book[key] !== "") {
+      attributes.append(node("dt", label), node("dd", book[key]));
+    }
+  }
+  if (attributes.children.length) information.append(attributes);
+  if (book.description) {
+    information.append(node("h4", "Description"), node("p", book.description, "description"));
+  }
+
+  article.append(information, side);
+  return article;
+}
+
+function resultsList(books, query, selected) {
+  const sidebar = node("nav", null, "result-list");
+  sidebar.setAttribute("aria-label", "Catalogue results");
+  sidebar.append(node("h3", "Catalogue results"), link("Back to grid", catalogueURL(query)));
+  const list = node("ul");
+
+  for (const book of books) {
+    const item = node("li");
+    const anchor = link(book.title, catalogueURL(query, book.id));
+    if (book.id === selected.id) anchor.setAttribute("aria-current", "page");
+    item.append(anchor);
+    list.append(item);
+  }
+
+  if (books.length) sidebar.append(list);
+  return sidebar;
+}
+
+let books;
+let suggest;
+let completion;
+let activeOption = -1;
+
+function render() {
+  const params = new URLSearchParams(location.search);
+  const query = params.get("q") ?? "";
+  const id = params.get("book");
+  const selected = id && books.find((book) => book.id === id);
+  const results = filterBooks(books, query);
+  const count = `${results.length} ${results.length === 1 ? "book" : "books"}`;
+  heading.textContent = selected ? "Book details" : query.trim() ? "Search results" : "Catalogue";
+  status.textContent = query.trim() ? `${count} found` : count;
+  notice.hidden = true;
+  document.title = selected ? `${selected.title} · Good Books` : "Good Books";
+
+  if (selected) {
+    const layout = node("div", null, "viewer");
+    layout.append(bookDetails(selected), resultsList(results, query, selected));
+    view.replaceChildren(layout);
+    return;
+  }
+
+  const list = node("ul", null, "catalogue");
+  list.setAttribute("role", "list");
+  list.append(...results.map((book) => card(book, query)));
+  view.replaceChildren(list);
+  if (id || !results.length) {
+    notice.textContent = id ? "This book is not in the catalogue." : "No books match this query.";
+    notice.hidden = false;
+  }
+}
+
+function updateQuery() {
+  clearQuery.hidden = !input.value;
+  const method = new URLSearchParams(location.search).has("book") ? "pushState" : "replaceState";
+  history[method](null, "", catalogueURL(input.value));
+  if (books) render();
+}
+
+function restoreQuery() {
+  input.value = new URLSearchParams(location.search).get("q") ?? "";
+  clearQuery.hidden = !input.value;
+  closeOptions();
+  if (books) render();
+}
+
+function closeOptions() {
+  activeOption = -1;
+  options.hidden = true;
+  input.setAttribute("aria-expanded", "false");
+  input.removeAttribute("aria-activedescendant");
+}
+
+function acceptOption(value) {
+  const { start, end, choosingField } = completion;
+  const separator = choosingField || /^\s/u.test(input.value.slice(end)) ? "" : " ";
+  input.setRangeText(value + separator, start, end, "end");
+  closeOptions();
+  updateQuery();
+  if (choosingField) showOptions();
+}
+
+function showOptions() {
+  closeOptions();
+  if (!suggest || input.selectionStart !== input.selectionEnd) return;
+  completion = suggest(input.value, input.selectionStart);
+  if (!completion.items.length) return;
+
+  options.replaceChildren(...completion.items.map((item, index) => {
+    const option = node("li", item);
+    option.id = `filter-option-${index}`;
+    option.setAttribute("role", "option");
+    option.setAttribute("aria-selected", "false");
+    option.addEventListener("click", () => acceptOption(item));
+    return option;
+  }));
+  options.hidden = false;
+  options.scrollTop = 0;
+  input.setAttribute("aria-expanded", "true");
+}
+
+input.addEventListener("keydown", (event) => {
+  if (event.isComposing || event.shiftKey || event.ctrlKey || event.metaKey || event.altKey) return;
+
+  if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+    if (options.hidden) showOptions();
+    if (options.hidden) return;
+    event.preventDefault();
+    options.children[activeOption]?.setAttribute("aria-selected", "false");
+    const count = options.children.length;
+    const direction = event.key === "ArrowDown" ? 1 : -1;
+    const from = activeOption < 0 && direction < 0 ? 0 : activeOption;
+    activeOption = (from + direction + count) % count;
+    const option = options.children[activeOption];
+    option.setAttribute("aria-selected", "true");
+    input.setAttribute("aria-activedescendant", option.id);
+    option.scrollIntoView({ block: "nearest" });
+  } else if (event.key === "Enter" && activeOption >= 0) {
+    event.preventDefault();
+    acceptOption(completion.items[activeOption]);
+  } else if (event.key === "Escape" && !options.hidden) {
+    event.preventDefault();
+    closeOptions();
+  }
+});
+
+input.addEventListener("keyup", (event) => {
+  if (!event.isComposing && ["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) showOptions();
+});
+input.addEventListener("click", showOptions);
+input.addEventListener("blur", closeOptions);
+options.addEventListener("pointerdown", (event) => {
+  if (event.target.closest('[role="option"]')) event.preventDefault();
+});
+clearQuery.addEventListener("click", () => {
+  input.value = "";
+  input.focus();
+  closeOptions();
+  updateQuery();
+});
+
+restoreQuery();
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  closeOptions();
+  updateQuery();
+});
+function updateInput() {
+  updateQuery();
+  if (input.value) showOptions();
+  else closeOptions();
+}
+input.addEventListener("input", (event) => {
+  if (!event.isComposing) updateInput();
+});
+input.addEventListener("compositionstart", closeOptions);
+input.addEventListener("compositionend", updateInput);
+window.addEventListener("popstate", restoreQuery);
+
+try {
+  status.textContent = "Loading books…";
+  const response = await fetch("./books.json");
+  if (!response.ok) throw new Error(`Catalogue request failed (${response.status})`);
+  books = await response.json();
+  suggest = filterSuggestions(books);
+  render();
+} catch (error) {
+  console.error(error);
+  books = undefined;
+  status.textContent = "The catalogue could not be loaded.";
+}

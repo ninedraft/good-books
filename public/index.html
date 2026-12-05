@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse and search the Good Books catalogue.">
+  <title>Good Books</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <h1><a href="./">Good Books</a></h1>
+    <a class="data-link" href="./books.json">books.json</a>
+  </header>
+
+  <main>
+    <form id="search" role="search" aria-label="Book catalogue">
+      <div class="search-controls">
+        <div class="query-field">
+          <input id="query" name="q" type="text" aria-label="Search the catalogue" placeholder="Title, author, or field:value" autocomplete="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="filter-options">
+          <button class="clear-query" type="button" aria-label="Clear search" hidden>×</button>
+          <ul id="filter-options" role="listbox" aria-label="Filter suggestions" hidden></ul>
+        </div>
+        <button type="submit">Search</button>
+      </div>
+      <div class="search-notes">
+        <p>Try <a href="./?q=tag%3A%22science+fiction%22"><code>tag:"science fiction"</code></a> or <a href="./?q=year%3A1818"><code>year:1818</code></a></p>
+        <details>
+          <summary>Search syntax</summary>
+          <p>Combine words and filters to narrow results. Use double quotes around a phrase or a value with spaces. Tags, years, and page counts match exactly.</p>
+          <p>Use the arrow keys to browse suggestions and Enter to choose one.</p>
+          <p>Fields include <code>title</code>, <code>subtitle</code>, <code>author</code>, <code>translator</code>, <code>year</code>, <code>language</code>, <code>originalLanguage</code>, <code>publisher</code>, <code>edition</code>, <code>pages</code>, <code>isbn</code>, <code>series</code>, <code>description</code>, and <code>tag</code>.</p>
+        </details>
+      </div>
+    </form>
+
+    <header class="results-heading">
+      <h2 id="view-heading">Catalogue</h2>
+      <p id="status" role="status"></p>
+    </header>
+    <p id="notice" hidden></p>
+    <div id="view"></div>
+    <noscript><p>Enable JavaScript to browse and search, or open <a href="./books.json">books.json</a>.</p></noscript>
+  </main>
+
+  <footer>
+    <a href="#search">Back to search</a>
+  </footer>
+</body>
+</html>

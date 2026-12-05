@@ -1,0 +1,27 @@
+# Good Books
+
+A static book catalogue built with HTML, CSS, and vanilla JavaScript. The grid and book detail view share a search bar and use URL parameters for shareable links.
+
+## Preview
+
+```sh
+mise install
+mise exec -- pnpm install --frozen-lockfile
+mise exec -- pnpm dev
+```
+
+Open <http://127.0.0.1:8787>. Run the search checks with `mise exec -- pnpm test`.
+
+## Edit the catalogue
+
+Add entries to `public/books.json`. Each needs a unique, stable `id`, a `title`, and an `author`. Use a list for multiple authors. Supported metadata includes `subtitle`, `year` (first publication), `language`, `originalLanguage`, `translator`, `publisher`, `edition`, `pages`, `isbn`, `series`, `description`, and `tags`. A `cover` can point to a local image in `public/covers/`. Use the optional `links` object to map labels such as Goodreads or FantLab to external URLs.
+
+Search terms look through the title and author. Combine terms with filters such as `wells tag:"science fiction"` or `author:"Mary Shelley" year:1818`. Tags, years, ISBNs, and page counts match exactly. Search ignores letter case and normalizes Unicode.
+
+Type a field name or a filter such as `tag:sci` to see completions from the catalogue. Choose one by clicking it or pressing an arrow key and Enter.
+
+Sample covers come from the linked Project Gutenberg editions and the [Wikimedia Commons scan of the 1873 Verne cover](https://commons.wikimedia.org/wiki/File:Verne_Tour_du_Monde.jpg).
+
+## Cloudflare
+
+Wrangler serves `public/` as [Cloudflare Workers static assets](https://developers.cloudflare.com/workers/static-assets/get-started/). Verify the configuration with `mise exec -- pnpm run deploy --dry-run`. Once ready to publish, run `mise exec -- pnpm run deploy --domain books.example.com` with your own hostname in Cloudflare. See [Cloudflare’s custom domain requirements](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/).
