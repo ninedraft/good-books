@@ -1,10 +1,9 @@
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { bookPath } from "../public/book-url.js";
-import { previewPath } from "../preview-path.js";
 
 const origin = "https://goodbooks.lightjammer.xyz";
 const publicDir = new URL("../public/", import.meta.url);
-const previewDir = new URL("_book-previews/", publicDir);
+const previewDir = new URL("books/", publicDir);
 const template = await readFile(new URL("index.html", publicDir), "utf8");
 const books = JSON.parse(await readFile(new URL("books.json", publicDir), "utf8"));
 const defaultMetadata = /  <meta name="description"[^\n]*\n  <title>[^\n]*<\/title>/u;
@@ -26,10 +25,17 @@ function coverURL(book) {
   return null;
 }
 
-await rm(previewDir, { recursive: true, force: true });
-await mkdir(previewDir);
-await Promise.all(books.map((book) => {
+const pages = books.map((book) => {
   const canonical = new URL(bookPath(book.id), origin);
+  if (!book.id || /[/\\\0]/u.test(book.id) || !canonical.pathname.startsWith("/books/")) {
+    throw new Error(`Invalid book ID for a static page: ${JSON.stringify(book.id)}`);
+  }
+  const directory = new URL(`.${canonical.pathname}/`, publicDir);
+  return { book, canonical, directory };
+});
+
+await rm(previewDir, { recursive: true, force: true });
+await Promise.all(pages.map(async ({ book, canonical, directory }) => {
   const title = `${book.title} — ${[book.author].flat().join(", ")}`;
   const description = book.description?.trim().replace(/\s+/gu, " ") || title;
   const image = coverURL(book);
@@ -53,6 +59,7 @@ await Promise.all(books.map((book) => {
   }
   const html = template.replace(defaultMetadata,
     () => head.map((line) => `  ${line}`).join("\n"));
-  return writeFile(new URL(`.${previewPath(book.id)}.html`, publicDir), html);
+  await mkdir(directory, { recursive: true });
+  await writeFile(new URL("index.html", directory), html);
 }));
-console.log(`Generated ${books.length} book previews.`);
+console.log(`Generated ${pages.length} book pages.`);

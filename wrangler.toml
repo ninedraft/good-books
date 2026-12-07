@@ -1,7 +1,6 @@
 name = "good-books"
 compatibility_date = "2026-12-05"
 workers_dev = false
-main = "worker.js"
 
 [[routes]]
 pattern = "goodbooks.lightjammer.xyz"
@@ -12,5 +11,4 @@ command = "node scripts/build-previews.js"
 
 [assets]
 directory = "./public"
-binding = "ASSETS"
-run_worker_first = ["/", "/index.html", "/books/*"]
+html_handling = "drop-trailing-slash"

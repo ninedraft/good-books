@@ -1,4 +1,4 @@
-import { bookID, bookPath } from "./book-url.js";
+import { bookID, bookPath, legacyBookURL } from "./book-url.js";
 import { filterBooks, filterSuggestions, formatFilter } from "./search.js";
 
 const form = document.querySelector("#search");
@@ -362,9 +362,14 @@ try {
   const response = await fetch("./books.json");
   if (!response.ok) throw new Error(`Catalogue request failed (${response.status})`);
   books = await response.json();
-  suggest = filterSuggestions(books);
-  render();
-  if (document.activeElement === input) showOptions();
+  const target = legacyBookURL(new URL(location.href), books);
+  if (target) {
+    location.replace(target);
+  } else {
+    suggest = filterSuggestions(books);
+    render();
+    if (document.activeElement === input) showOptions();
+  }
 } catch (error) {
   console.error(error);
   books = undefined;
