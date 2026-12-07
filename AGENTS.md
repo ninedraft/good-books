@@ -18,6 +18,16 @@
 
 Use two-space indentation, vanilla JavaScript ES modules, semantic HTML, and the existing CSS conventions. Follow the surrounding code for names and formatting. The project has no configured linter or formatter. Keep stable book IDs when editing entries and assign a unique ID to each new entry. Keep generated previews and local credentials out of Git.
 
+## UI Design
+
+- Design for scanning a library catalogue. Give each book a readable cover thumbnail, a prominent title, and the author immediately below. Keep tags clickable and visually secondary. Separate entries with spacing and thin rules.
+- Use a neutral background and blue for links, focus, and selection. Let the covers supply most of the colour. Use Georgia for the masthead and book titles, system sans-serif for the interface, and monospace for search syntax.
+- Filter as the reader types. Give the input and its clear control the full search row. Keep keyboard autocomplete, one clickable filter example, and a compact Search help disclosure. Put Download catalogue in the footer.
+- Lead book pages with the cover, title, and author. On phones, place the cover beside the title and let the description use the full content width. Show ratings as numbers alongside their sources.
+- Use borders, labels, and emphasis to guide attention or communicate state. Check UI changes on the catalogue and a book page at desktop and phone widths.
+
+These guidelines draw on [LLM UI Smells](https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb).
+
 ## Testing
 
 Use `node:test` and `node:assert/strict` in `test/*.test.js`. Give tests descriptive names and cover regressions in filtering, Unicode normalization, and autocomplete when changing search behavior. There is no configured coverage threshold. For catalogue edits, open the affected book locally and verify any changed cover loads. For preview routing changes, inspect the HTML returned for a share URL.
