@@ -119,7 +119,7 @@ function relatedLinks(book) {
     if (url) external.push(link(label, url));
   }
 
-  related.append(node("h4", "Links"));
+  related.append(node("h3", "Links"));
   for (const [label, links] of [
     ["Tags", tagLinks(book)],
     ["Authors", authors],
@@ -142,30 +142,27 @@ function bookRatings(ratings) {
     if (!Number.isFinite(rating) || !Number.isFinite(maxRating) ||
         maxRating <= 0 || rating < 0 || rating > maxRating) continue;
 
-    const value = node("dd");
-    const star = node("span", "⭐");
-    star.setAttribute("aria-hidden", "true");
-    value.append(star, ` ${rating}/${maxRating}`);
-    values.append(node("dt", source), value);
+    values.append(node("dt", source), node("dd", `${rating}/${maxRating}`));
   }
 
   if (!values.childElementCount) return null;
   const section = node("section", null, "ratings");
-  section.append(node("h4", "Ratings"), values);
+  section.append(node("h3", "Ratings"), values);
   return section;
 }
 
 function bookDetails(book) {
   const article = node("article", null, "book");
 
-  const information = node("div", null, "book-info");
-  const title = node("h3", book.title, "book-title");
+  const header = node("header", null, "book-heading");
+  const title = node("h2", book.title, "book-title");
   title.id = "book-title";
   article.setAttribute("aria-labelledby", title.id);
-  information.append(title);
-  if (book.subtitle) information.append(node("p", book.subtitle, "subtitle"));
-  information.append(node("p", [book.author].flat().join(", "), "book-author"));
+  header.append(title);
+  if (book.subtitle) header.append(node("p", book.subtitle, "subtitle"));
+  header.append(node("p", [book.author].flat().join(", "), "book-author"));
 
+  const information = node("div", null, "book-info");
   const attributes = node("dl", null, "attributes");
   for (const [key, label] of Object.entries(fields)) {
     if (book[key] != null && book[key] !== "") {
@@ -176,17 +173,18 @@ function bookDetails(book) {
   const ratings = bookRatings(book.ratings);
   if (ratings) information.append(ratings);
   if (book.description) {
-    information.append(node("h4", "Description"), node("p", book.description, "description"));
+    information.append(node("h3", "Description"), node("p", book.description, "description"));
   }
+  information.append(relatedLinks(book));
 
-  article.append(information, cover(book, true), relatedLinks(book));
+  article.append(header, cover(book, true), information);
   return article;
 }
 
-function resultsList(books, query, selected) {
+function resultsList(books, query, selected, count) {
   const sidebar = node("nav", null, "result-list");
   sidebar.setAttribute("aria-label", "Catalogue results");
-  sidebar.append(node("h3", "Catalogue results"), link("Back to grid", catalogueURL(query)));
+  sidebar.append(node("h2", count), link("Back to catalogue", catalogueURL(query)));
   const list = node("ul");
 
   for (const book of books) {
@@ -212,15 +210,16 @@ function render() {
   const id = bookID(new URL(location.href));
   const selected = id && books.find((book) => book.id === id);
   const results = filterBooks(books, query);
-  const count = `${results.length} ${results.length === 1 ? "book" : "books"}`;
-  heading.textContent = selected ? "Book details" : query.trim() ? "Search results" : "Catalogue";
-  status.textContent = query.trim() ? `${count} found` : count;
+  const count = `${results.length} ${results.length === 1 ? "book" : "books"}${query.trim() ? " found" : ""}`;
+  heading.parentElement.hidden = Boolean(selected);
+  heading.textContent = query.trim() ? "Search results" : "Catalogue";
+  status.textContent = count;
   notice.hidden = true;
   document.title = selected ? `${selected.title} · Good Books` : "Good Books";
 
   if (selected) {
     const layout = node("div", null, "viewer");
-    layout.append(bookDetails(selected), resultsList(results, query, selected));
+    layout.append(bookDetails(selected), resultsList(results, query, selected, count));
     view.replaceChildren(layout);
     return;
   }

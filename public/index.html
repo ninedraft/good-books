@@ -12,23 +12,19 @@
 <body>
   <header class="masthead">
     <h1><a href="./">Good Books</a></h1>
-    <a class="data-link" href="./books.json">books.json</a>
   </header>
 
   <main>
     <form id="search" role="search" aria-label="Book catalogue">
-      <div class="search-controls">
-        <div class="query-field">
-          <textarea id="query" name="q" rows="1" aria-label="Search the catalogue" placeholder="Title or author" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-autocomplete="list" aria-haspopup="listbox" aria-controls="filter-options"></textarea>
-          <button class="clear-query" type="button" aria-label="Clear search" hidden>×</button>
-          <ul id="filter-options" role="listbox" aria-label="Filter suggestions" hidden></ul>
-        </div>
-        <button type="submit">Search</button>
+      <div class="query-field">
+        <textarea id="query" name="q" rows="1" aria-label="Search the catalogue" placeholder="Title or author" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-autocomplete="list" aria-haspopup="listbox" aria-controls="filter-options"></textarea>
+        <button class="clear-query" type="button" aria-label="Clear search" hidden>×</button>
+        <ul id="filter-options" role="listbox" aria-label="Filter suggestions" hidden></ul>
       </div>
       <div class="search-notes">
-        <p>Try <a href="./?q=tag%3A%D0%9A%D0%BE%D1%81%D0%BC%D0%BE%D0%BE%D0%BF%D0%B5%D1%80%D0%B0"><code>tag:Космоопера</code></a> or <a href="./?q=year%3A1989"><code>year:1989</code></a></p>
+        <p>Try <a href="./?q=tag%3A%D0%9A%D0%BE%D1%81%D0%BC%D0%BE%D0%BE%D0%BF%D0%B5%D1%80%D0%B0"><code>tag:Космоопера</code></a></p>
         <details>
-          <summary>Search syntax</summary>
+          <summary>Search help</summary>
           <p>Combine words and filters to narrow results. Use double quotes around a phrase or a value with spaces. Tags, years, and page counts match exactly.</p>
           <p>Use the arrow keys to browse suggestions and Alt+↓ to reopen them. Enter accepts the highlighted suggestion or searches. Shift+Enter adds a line break.</p>
           <p>Fields include <code>title</code>, <code>subtitle</code>, <code>author</code>, <code>translator</code>, <code>year</code>, <code>language</code>, <code>originalLanguage</code>, <code>publisher</code>, <code>edition</code>, <code>pages</code>, <code>isbn</code>, <code>series</code>, <code>description</code>, and <code>tag</code>.</p>
@@ -46,6 +42,7 @@
   </main>
 
   <footer>
+    <a href="./books.json" download>Download catalogue</a>
     <a href="#search">Back to search</a>
   </footer>
 </body>
